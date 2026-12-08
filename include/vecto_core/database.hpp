@@ -9,6 +9,11 @@ namespace vecto_core {
         int id;
         std::vector<float> data;
     };
+
+    struct SearchResult{
+        int id;
+        float distance;
+    };
         
     class Database {
         private:
@@ -20,6 +25,7 @@ namespace vecto_core {
             void insert(int id, const std::vector<float> &vec);
             size_t size() const;
             static float l2_distance_squared(const std::vector<float>& a, const std::vector<float>& b);
+            std::vector<SearchResult> search(const std::vector<float> &vec, size_t k) const;
     };
 
 
