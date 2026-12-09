@@ -73,3 +73,20 @@ target_link_libraries(vecto_tests
 )
 
 gtest_discover_tests(vecto_tests)
+
+set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    googlebenchmark
+    GIT_REPOSITORY https://github.com/google/benchmark.git
+    GIT_TAG v1.9.0
+)
+FetchContent_MakeAvailable(googlebenchmark)
+
+add_executable(vecto_benchmarks benchmarks/bench_database.cpp)
+target_link_libraries(vecto_benchmarks
+    PRIVATE
+        vecto_core_lib
+        benchmark::benchmark_main
+)
